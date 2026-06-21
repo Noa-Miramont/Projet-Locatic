@@ -1,0 +1,49 @@
+@model ReservationFormViewModel
+@{
+    ViewData["Title"] = "Nouvelle réservation";
+}
+
+<h1 class="h2 mb-3">Nouvelle réservation</h1>
+
+<form asp-action="Creer" method="post" class="card shadow-sm">
+    <div class="card-body">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Reservation.ClientId" class="form-label"></label>
+                <select asp-for="Reservation.ClientId" asp-items="Model.Clients" class="form-select">
+                    <option value="">Choisir un client</option>
+                </select>
+                <span asp-validation-for="Reservation.ClientId" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Reservation.VoitureId" class="form-label"></label>
+                <select asp-for="Reservation.VoitureId" asp-items="Model.Voitures" class="form-select">
+                    <option value="">Choisir une voiture</option>
+                </select>
+                <span asp-validation-for="Reservation.VoitureId" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Reservation.DateDebut" class="form-label"></label>
+                <input asp-for="Reservation.DateDebut" class="form-control" />
+                <span asp-validation-for="Reservation.DateDebut" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Reservation.DateFin" class="form-label"></label>
+                <input asp-for="Reservation.DateFin" class="form-control" />
+                <span asp-validation-for="Reservation.DateFin" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="alert alert-info mt-4 mb-0">
+            Une réservation est refusée si la date de fin précède le début ou si la voiture est déjà prise sur la période.
+        </div>
+        <div class="actions mt-4">
+            <button class="btn btn-primary" type="submit">Enregistrer</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Annuler</a>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

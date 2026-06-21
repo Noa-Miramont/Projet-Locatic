@@ -1,0 +1,16 @@
+@model VoitureFormViewModel
+@{
+    ViewData["Title"] = "Ajouter une voiture";
+}
+
+<h1 class="h2 mb-3">Ajouter une voiture</h1>
+
+<form asp-action="Creer" method="post" class="card shadow-sm">
+    <div class="card-body">
+        <partial name="_Form" model="Model" />
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

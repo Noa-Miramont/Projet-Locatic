@@ -1,0 +1,32 @@
+@model ModeleFormViewModel
+@{
+    ViewData["Title"] = "Ajouter un modèle";
+}
+
+<h1 class="h2 mb-3">Ajouter un modèle</h1>
+
+<form asp-action="CreerModele" method="post" class="card shadow-sm">
+    <div class="card-body">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="Modele.Nom" class="form-label"></label>
+            <input asp-for="Modele.Nom" class="form-control" />
+            <span asp-validation-for="Modele.Nom" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Modele.MarqueId" class="form-label"></label>
+            <select asp-for="Modele.MarqueId" asp-items="Model.Marques" class="form-select">
+                <option value="">Choisir une marque</option>
+            </select>
+            <span asp-validation-for="Modele.MarqueId" class="text-danger"></span>
+        </div>
+        <div class="actions">
+            <button class="btn btn-primary" type="submit">Enregistrer</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Annuler</a>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

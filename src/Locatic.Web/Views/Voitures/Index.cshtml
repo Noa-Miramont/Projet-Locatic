@@ -1,0 +1,43 @@
+@model IReadOnlyList<Voiture>
+@{
+    ViewData["Title"] = "Voitures";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h2 mb-1">Voitures</h1>
+        <p class="text-muted mb-0">Parc automobile de l'agence.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Creer">Ajouter une voiture</a>
+</div>
+
+<div class="table-card">
+    <table class="table table-hover mb-0 align-middle">
+        <thead>
+            <tr>
+                <th>Immatriculation</th>
+                <th>Marque</th>
+                <th>Modèle</th>
+                <th>Année</th>
+                <th>Tarif</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var voiture in Model)
+        {
+            <tr>
+                <td class="fw-semibold">@voiture.Immatriculation</td>
+                <td>@voiture.Modele?.Marque?.Nom</td>
+                <td>@voiture.Modele?.Nom</td>
+                <td>@voiture.Annee</td>
+                <td>@voiture.TarifJournalier.ToString("C0") / jour</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@voiture.Id">Détails</a>
+                    <a class="btn btn-sm btn-outline-secondary" asp-action="Modifier" asp-route-id="@voiture.Id">Modifier</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

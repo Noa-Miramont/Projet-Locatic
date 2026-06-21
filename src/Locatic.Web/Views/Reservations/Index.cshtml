@@ -1,0 +1,41 @@
+@model IReadOnlyList<Reservation>
+@{
+    ViewData["Title"] = "Réservations";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h2 mb-1">Réservations</h1>
+        <p class="text-muted mb-0">Locations enregistrées avec client, voiture et période.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Creer">Nouvelle réservation</a>
+</div>
+
+<div class="table-card">
+    <table class="table table-hover mb-0 align-middle">
+        <thead>
+            <tr>
+                <th>Client</th>
+                <th>Voiture</th>
+                <th>Période</th>
+                <th>Durée</th>
+                <th>Montant estimé</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var reservation in Model)
+        {
+            <tr>
+                <td>@reservation.Client?.NomComplet</td>
+                <td>
+                    <span class="fw-semibold">@reservation.Voiture?.Immatriculation</span><br />
+                    <span class="text-muted small">@reservation.Voiture?.Modele?.Marque?.Nom @reservation.Voiture?.Modele?.Nom</span>
+                </td>
+                <td>@reservation.DateDebut.ToString("dd/MM/yyyy") - @reservation.DateFin.ToString("dd/MM/yyyy")</td>
+                <td>@reservation.NombreJours jour(s)</td>
+                <td>@reservation.MontantEstime.ToString("C0")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

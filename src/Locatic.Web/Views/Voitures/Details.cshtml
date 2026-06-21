@@ -1,0 +1,61 @@
+@model Voiture
+@{
+    ViewData["Title"] = "Détails voiture";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h2 mb-0">@Model.Immatriculation</h1>
+    <div class="actions">
+        <a class="btn btn-outline-secondary" asp-action="Modifier" asp-route-id="@Model.Id">Modifier</a>
+        <a class="btn btn-outline-danger" asp-action="Supprimer" asp-route-id="@Model.Id">Supprimer</a>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Marque</dt>
+            <dd class="col-sm-9">@Model.Modele?.Marque?.Nom</dd>
+            <dt class="col-sm-3">Modèle</dt>
+            <dd class="col-sm-9">@Model.Modele?.Nom</dd>
+            <dt class="col-sm-3">Année</dt>
+            <dd class="col-sm-9">@Model.Annee</dd>
+            <dt class="col-sm-3">Carburant</dt>
+            <dd class="col-sm-9">@Model.Carburant</dd>
+            <dt class="col-sm-3">Places</dt>
+            <dd class="col-sm-9">@Model.NombrePlaces</dd>
+            <dt class="col-sm-3">Tarif journalier</dt>
+            <dd class="col-sm-9">@Model.TarifJournalier.ToString("C0")</dd>
+        </dl>
+    </div>
+</div>
+
+<h2 class="h4 mt-4">Réservations liées</h2>
+@if (Model.Reservations.Count == 0)
+{
+    <p class="text-muted">Aucune réservation pour cette voiture.</p>
+}
+else
+{
+    <div class="table-card">
+        <table class="table mb-0">
+            <thead>
+                <tr>
+                    <th>Client</th>
+                    <th>Début</th>
+                    <th>Fin</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var reservation in Model.Reservations.OrderBy(r => r.DateDebut))
+            {
+                <tr>
+                    <td>@reservation.Client?.NomComplet</td>
+                    <td>@reservation.DateDebut.ToString("dd/MM/yyyy")</td>
+                    <td>@reservation.DateFin.ToString("dd/MM/yyyy")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

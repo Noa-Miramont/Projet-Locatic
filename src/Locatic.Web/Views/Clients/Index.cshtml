@@ -1,0 +1,36 @@
+@model IReadOnlyList<Client>
+@{
+    ViewData["Title"] = "Clients";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h2 mb-1">Clients</h1>
+        <p class="text-muted mb-0">Liste des personnes enregistrées pour les locations.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Creer">Ajouter un client</a>
+</div>
+
+<div class="table-card">
+    <table class="table table-hover mb-0 align-middle">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Email</th>
+                <th>Téléphone</th>
+                <th>Réservations</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var client in Model)
+        {
+            <tr>
+                <td class="fw-semibold">@client.NomComplet</td>
+                <td>@client.Email</td>
+                <td>@(client.Telephone ?? "-")</td>
+                <td>@client.Reservations.Count</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

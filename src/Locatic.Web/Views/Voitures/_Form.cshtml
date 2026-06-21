@@ -1,0 +1,44 @@
+@model VoitureFormViewModel
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<input asp-for="Voiture.Id" type="hidden" />
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="Voiture.Immatriculation" class="form-label"></label>
+        <input asp-for="Voiture.Immatriculation" class="form-control" placeholder="AA-123-AA" />
+        <span asp-validation-for="Voiture.Immatriculation" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Voiture.ModeleId" class="form-label"></label>
+        <select asp-for="Voiture.ModeleId" asp-items="Model.Modeles" class="form-select">
+            <option value="">Choisir un modèle</option>
+        </select>
+        <span asp-validation-for="Voiture.ModeleId" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="Voiture.Annee" class="form-label"></label>
+        <input asp-for="Voiture.Annee" class="form-control" />
+        <span asp-validation-for="Voiture.Annee" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="Voiture.TarifJournalier" class="form-label"></label>
+        <input asp-for="Voiture.TarifJournalier" class="form-control" />
+        <span asp-validation-for="Voiture.TarifJournalier" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="Voiture.NombrePlaces" class="form-label"></label>
+        <input asp-for="Voiture.NombrePlaces" class="form-control" />
+        <span asp-validation-for="Voiture.NombrePlaces" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="Voiture.Carburant" class="form-label"></label>
+        <select asp-for="Voiture.Carburant" asp-items="Html.GetEnumSelectList<TypeCarburant>()" class="form-select"></select>
+        <span asp-validation-for="Voiture.Carburant" class="text-danger"></span>
+    </div>
+</div>
+
+<div class="actions mt-4">
+    <button class="btn btn-primary" type="submit">Enregistrer</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Annuler</a>
+</div>

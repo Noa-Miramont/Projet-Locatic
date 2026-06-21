@@ -1,0 +1,67 @@
+@model IReadOnlyList<Marque>
+@{
+    ViewData["Title"] = "Catalogue";
+    var modeles = ViewBag.Modeles as IReadOnlyList<Modele> ?? Array.Empty<Modele>();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h2 mb-1">Catalogue</h1>
+        <p class="text-muted mb-0">Marques et modèles disponibles pour le parc automobile.</p>
+    </div>
+    <div class="actions">
+        <a class="btn btn-outline-primary" asp-action="CreerMarque">Ajouter une marque</a>
+        <a class="btn btn-primary" asp-action="CreerModele">Ajouter un modèle</a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="table-card">
+            <div class="p-3 border-bottom fw-semibold">Marques</div>
+            <table class="table mb-0 align-middle">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Pays</th>
+                        <th>Modèles</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var marque in Model)
+                {
+                    <tr>
+                        <td>@marque.Nom</td>
+                        <td>@(marque.PaysOrigine ?? "-")</td>
+                        <td>@marque.Modeles.Count</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <div class="table-card">
+            <div class="p-3 border-bottom fw-semibold">Modèles</div>
+            <table class="table mb-0 align-middle">
+                <thead>
+                    <tr>
+                        <th>Modèle</th>
+                        <th>Marque</th>
+                        <th>Voitures</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var modele in modeles)
+                {
+                    <tr>
+                        <td>@modele.Nom</td>
+                        <td>@modele.Marque?.Nom</td>
+                        <td>@modele.Voitures.Count</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

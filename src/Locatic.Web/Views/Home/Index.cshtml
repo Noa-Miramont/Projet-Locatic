@@ -1,0 +1,50 @@
+@model StatistiquesAccueil
+@{
+    ViewData["Title"] = "Accueil";
+}
+
+<section class="hero rounded-4 p-4 p-lg-5 mb-4">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+            <p class="text-uppercase fw-semibold text-primary mb-2">Agence de location</p>
+            <h1 class="display-5 fw-bold">Gère le parc, les clients et les réservations avec Locatic.</h1>
+            <p class="lead text-muted mb-0">Application ASP.NET Core MVC avec SQLite, Entity Framework Core et une architecture en couches.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+            <a class="btn btn-primary btn-lg" asp-controller="Reservations" asp-action="Creer">Nouvelle réservation</a>
+        </div>
+    </div>
+</section>
+
+<div class="row g-3">
+    <div class="col-md">
+        <div class="stat-card">
+            <span>Marques</span>
+            <strong>@Model.Marques</strong>
+        </div>
+    </div>
+    <div class="col-md">
+        <div class="stat-card">
+            <span>Modèles</span>
+            <strong>@Model.Modeles</strong>
+        </div>
+    </div>
+    <div class="col-md">
+        <div class="stat-card">
+            <span>Voitures</span>
+            <strong>@Model.Voitures</strong>
+        </div>
+    </div>
+    <div class="col-md">
+        <div class="stat-card">
+            <span>Clients</span>
+            <strong>@Model.Clients</strong>
+        </div>
+    </div>
+    <div class="col-md">
+        <div class="stat-card">
+            <span>En cours</span>
+            <strong>@Model.ReservationsActives</strong>
+        </div>
+    </div>
+</div>
